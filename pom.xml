@@ -46,33 +46,29 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <argLine/>
 
-        <!-- Maven -->
-        <maven.compiler.source>${java.version}</maven.compiler.source>
-        <maven.compiler.target>${java.version}</maven.compiler.target>
-
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
         <maven.dependency.plugin.version>3.11.0</maven.dependency.plugin.version>
         <maven.enforcer.plugin.version>3.7.0</maven.enforcer.plugin.version>
         <maven.surefire.plugin.version>3.6.1</maven.surefire.plugin.version>
 
         <!-- Quarkus -->
-        <quarkus.version>3.40.1.2</quarkus.version>
+        <quarkus.version>4.0.1</quarkus.version>
 
         <!-- 3-rd party libraries -->
-        <jackson.version>2.21.8</jackson.version>
+        <jackson.version>3.1.9</jackson.version>
         <lombok.version>1.18.48</lombok.version>
         <mapstruct.version>1.6.3</mapstruct.version>
-        <postgresql.version>42.7.14</postgresql.version>
+        <postgresql.version>42.7.15</postgresql.version>
         <testcontainers.version>2.0.5</testcontainers.version>
 
         <!-- 3-rd party Maven plugins -->
-        <maven.versions.plugin.version>2.23.0</maven.versions.plugin.version>
+        <maven.versions.plugin.version>2.25.3</maven.versions.plugin.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.fasterxml.jackson</groupId>
+                <groupId>tools.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>
                 <version>${jackson.version}</version>
                 <type>pom</type>
@@ -325,7 +321,7 @@
                         <configuration>
                             <rules>
                                 <requireMavenVersion>
-                                    <version>[3.8.1,)</version>
+                                    <version>[3.9.0,)</version>
                                 </requireMavenVersion>
                                 <requireJavaVersion>
                                     <version>${java.version}</version>

@@ -100,7 +100,7 @@ class JediControllerTest {
                 .then()
                 .statusCode(200)
                 .extract()
-                .as(Integer.class, ObjectMapperType.JACKSON_2);
+                .as(Integer.class, ObjectMapperType.JACKSON_3);
 
         assertNotNull(response);
         assertEquals(1, response);

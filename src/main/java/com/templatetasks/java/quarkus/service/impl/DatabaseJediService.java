@@ -5,7 +5,6 @@ import com.templatetasks.java.quarkus.dto.Jedi;
 import com.templatetasks.java.quarkus.mapper.JediMapper;
 import com.templatetasks.java.quarkus.service.JediService;
 import io.micrometer.core.annotation.Timed;
-
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Default;
 import jakarta.inject.Inject;
@@ -56,6 +55,7 @@ public class DatabaseJediService implements JediService {
     public int removeJedi(String name) {
         return em.createQuery("delete from JediEntity j where j.name = :name")
                  .setParameter("name", name)
-                 .executeUpdate();
+                 .asStatement()
+                 .execute();
     }
 }
